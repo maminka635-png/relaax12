@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoservis/Pneuservis Fousek - Mukařov</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+                <span class="logo-main">Autoservis Fousek</span>
+                <span class="logo-sub">Mukařov</span>
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                ☰
+            </button>
+            <nav class="nav" id="mainNav">
+                <button class="nav-link active" onclick="navigateTo('home')" data-page="home">Domů</button>
+                <button class="nav-link" onclick="navigateTo('services')" data-page="services">Služby</button>
+                <button class="nav-link" onclick="navigateTo('about')" data-page="about">O nás</button>
+                <button class="nav-link" onclick="navigateTo('pricing')" data-page="pricing">Ceník</button>
+                <button class="nav-link" onclick="navigateTo('contact')" data-page="contact">Kontakt</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Autoservis &amp; Pneuservis Fousek</h1>
+                    <p>Profesionální péče o váš automobil v Mukařově. Více než 15 let zkušeností v oblasti autoservisu,
+                        mechanických oprav a diagnostiky.</p>
+                    <button class="btn btn-primary" onclick="navigateTo('contact')">Kontaktuj nás</button>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Naše hlavní služby</h1>
+                    <p>Poskytujeme kompletní servis pro váš vůz</p>
+                </div>
+
+                <div class="services-highlight">
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-1);">🔧</div>
+                        <h3>Přezutí pneumatik</h3>
+                        <p>Rychlé a profesionální přezutí pneumatik již od 399 Kč. Kvalitní servis s péčí o vaše kola.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-2);">🔍</div>
+                        <h3>Diagnostika</h3>
+                        <p>Moderní diagnostika motorů a elektroniky. Odhalíme každý problém a nabídneme řešení.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-3);">⚙️</div>
+                        <h3>Mechanické opravy</h3>
+                        <p>Kompletní mechanické práce na motorech, převodovkách, výfucích a podvozcích.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Všechny naše služby</h1>
+                    <p>Kompletní péče o váš automobil na jednom místě</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Přezutí pneumatik</h3>
+                        <p>Profesionální přezutí pneumatik s vyvážením kol. Kontrola stavu pneumatik a doporučení pro
+                            bezpečnou jízdu.</p>
+                        <div class="service-price">od 399 Kč</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Opravy podvozků</h3>
+                        <p>Brzdy, brzdové destičky a kotouče, čepy, tlumiče, ramena, řídicí tyče a další komponenty
+                            podvozku.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Antikorozní nástřiky</h3>
+                        <p>Profesionální antikorozní ošetření podvozku a dutin. Ochrana proti korozi a prodloužení
+                            životnosti vozu.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Příprava na STK + Emise</h3>
+                        <p>Kompletní příprava vozidla na technickou kontrolu a měření emisí. Zajistíme vše potřebné pro
+                            úspěšné absolvování kontroly.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Automechanické práce</h3>
+                        <p>Opravy motorů, výměna rozvodů, těsnění, výměna provozních kapalin, opravy výfukových systémů
+                            a další mechanické práce.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Autoelektrikářské práce</h3>
+                        <p>Diagnostika a opravy elektrických systémů vozidla, autoalarmy, centrální zamykání, světla a
+                            další.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Zabezpečení vozidel</h3>
+                        <p>Instalace zabezpečovacích a tažných zařízení. Montáž autoalarmů, imobilizérů a GPS lokátorů.
+                        </p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Autoelektronika</h3>
+                        <p>Montáž a servis autorádií, parkovacích kamer, couvacích asistentů a další elektroniky do
+                            vozidel.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Diagnostika motorů</h3>
+                        <p>Profesionální diagnostika motorových jednotek, identifikace poruch, vyčítání chybových kódů a
+                            jejich mazání.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Další služby dle dohody</h3>
+                        <p>Nabízíme i další služby dle vašich potřeb. Neváhejte nás kontaktovat s vaším dotazem.</p>
+                        <div class="service-price">Cena dle dohody</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>O nás</h1>
+                    <p>Poznejte náš autoservis</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section">
+                        <h2>Naše historie</h2>
+                        <p>Autoservis a Pneuservis Fousek působí v oboru již více než 15 let. Za tuto dobu jsme si
+                            vybudovali pevnou základnu spokojených zákazníků, kteří oceňují naši profesionalitu,
+                            spolehlivost a vstřícnost.</p>
+                        <p>Specializujeme se na komplexní servis osobních automobilů všech značek. Naše zkušenosti
+                            pokrývají celou škálu služeb od běžné údržby, přes mechanické opravy až po pokročilou
+                            diagnostiku a autoelektriku.</p>
+                        <p>Důraz klademe na kvalitu provedené práce, použití originálních nebo kvalitních náhradních
+                            dílů a férový přístup k zákazníkům. Každé vozidlo ošetřujeme s péčí, jakoby to bylo naše
+                            vlastní.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Kontaktní informace</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Adresa:</strong>
+                                <span>Školní 45, Mukařov 25162</span>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Telefon:</strong>
+                                <a href="tel:+420603531744" style="color: var(--color-text);">603 531 744</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Email:</strong>
+                                <a href="mailto:fousekjosef@seznam.cz"
+                                    style="color: var(--color-text);">fousekjosef@seznam.cz</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Proč si vybrat nás?</h2>
+                        <p><strong>Více než 15 let zkušeností</strong> v oboru autoopravárenství a servisu.</p>
+                        <p><strong>Komplexní služby</strong> od běžné údržby až po složité opravy a diagnostiku.</p>
+                        <p><strong>Profesionální přístup</strong> a moderní diagnostické vybavení.</p>
+                        <p><strong>Férové ceny</strong> a transparentní jednání se zákazníky.</p>
+                        <p><strong>Kvalitní díly</strong> - používáme originální nebo kvalitní alternativní náhradní
+                            díly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Page -->
+        <div id="pricing" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Ceník služeb</h1>
+                    <p>Orientační ceny našich služeb</p>
+                </div>
+
+                <div class="pricing-table">
+                    <div class="pricing-row header">
+                        <div class="pricing-service">Služba</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Page -->
+            <div id="contact" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Kontaktujte nás</h1>
+                        <p>Rádi vám pomůžeme s péčí o váš automobil</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="about-section">
+                        <h2>Kontaktní údaje</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Adresa:</strong>
+                                <span>Školní 45<br>Mukařov 25162</span>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Telefon:</strong>
+                                <a href="tel:+420603531744" style="color: var(--color-primary);">603 531 744</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Email:</strong>
+                                <a href="mailto:fousekjosef@seznam.cz"
+                                    style="color: var(--color-primary);">fousekjosef@seznam.cz</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-section" style="margin-top: var(--space-24);">
+                        <h2>Otevírací doba</h2>
+                        <p>Otevírací dobu si prosím dohodněte telefonicky nebo emailem.</p>
+                        <p style="margin-top: var(--space-16);">Pro objednání termínu kontaktujte:</p>
+                        <p><strong style="color: var(--color-primary); font-size: var(--font-size-lg);">603 531
+                                744</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Autoservis Fousek</h3>
+                <p>Profesionální péče o váš automobil</p>
+                <p>Více než 15 let zkušeností</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>Školní 45, Mukařov 25162</p>
+                <p>Tel: 603 531 744</p>
+                <p>Email: fousekjosef@seznam.cz</p>
+            </div>
+            <div class="footer-section">
+                <h3>Rychlé odkazy</h3>
+                <p><a href="#" onclick="navigateTo('services'); return false;"
+                        style="color: var(--color-text-secondary);">Naše služby</a></p>
+                <p><a href="#" onclick="navigateTo('pricing'); return false;"
+                        style="color: var(--color-text-secondary);">Ceník</a></p>
+                <p><a href="#" onclick="navigateTo('contact'); return false;"
+                        style="color: var(--color-text-secondary);">Kontakt</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Autoservis/Pneuservis Fousek. Všechna práva vyhrazena.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

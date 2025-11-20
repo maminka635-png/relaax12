@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoservis/Pneuservis Fousek - Mukařov</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* RGB versions for opacity control */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+
+            /* Background color tokens (Light Mode) */
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+            /* Common style patterns */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+
+            /* RGB versions for opacity control */
+            --color-success-rgb: 33, 128, 141;
+            --color-error-rgb: 192, 21, 47;
+            --color-warning-rgb: 168, 75, 47;
+            --color-info-rgb: 98, 108, 113;
+
+            /* Typography */
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+
+            /* Spacing */
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dark mode colors */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+
+                --color-bg-1: rgba(29, 78, 216, 0.15);
+                --color-bg-2: rgba(180, 83, 9, 0.15);
+                --color-bg-3: rgba(21, 128, 61, 0.15);
+                --color-bg-4: rgba(185, 28, 28, 0.15);
+                --color-bg-5: rgba(107, 33, 168, 0.15);
+                --color-bg-6: rgba(194, 65, 12, 0.15);
+                --color-bg-7: rgba(190, 24, 93, 0.15);
+                --color-bg-8: rgba(8, 145, 178, 0.15);
+
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-primary-active: var(--color-teal-800);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+                --color-info: var(--color-gray-300);
+                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+                --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+                --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+                --color-success-rgb: var(--color-teal-300-rgb);
+                --color-error-rgb: var(--color-red-400-rgb);
+                --color-warning-rgb: var(--color-orange-400-rgb);
+                --color-info-rgb: var(--color-gray-300-rgb);
+            }
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--space-16) var(--space-24);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-24);
+        }
+
+        .logo {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .logo-main {
+            color: var(--color-primary);
+        }
+
+        .logo-sub {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-normal);
+        }
+
+        .nav {
+            display: flex;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: var(--space-8) var(--space-16);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: var(--radius-base);
+            transition: all var(--duration-fast) var(--ease-standard);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-link:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeIn var(--duration-normal) var(--ease-standard) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--space-32) var(--space-24);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-bg-1) 0%, var(--color-bg-3) 100%);
+            padding: var(--space-32) var(--space-24);
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+            line-height: var(--line-height-tight);
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-32);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        /* Services Grid */
+        .services-highlight {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .service-card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            padding: var(--space-24);
+            transition: all var(--duration-normal) var(--ease-standard);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-bg-1);
+            border-radius: var(--radius-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-16);
+            font-size: var(--font-size-3xl);
+        }
+
+        .service-card h3 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        .service-card p {
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Services Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-24);
+        }
+
+        .service-item {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            padding: var(--space-24);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-item h3 {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+            color: var(--color-primary);
+        }
+
+        .service-item p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+            font-size: var(--font-size-base);
+        }
+
+        .service-price {
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+            font-size: var(--font-size-base);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: var(--space-32);
+        }
+
+        .page-header h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .page-header p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+        }
+
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-32);
+        }
+
+        .about-section {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            padding: var(--space-32);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about-section h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-16);
+            color: var(--color-primary);
+        }
+
+        .about-section p {
+            color: var(--color-text);
+            line-height: 1.7;
+            margin-bottom: var(--space-16);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            color: var(--color-text);
+        }
+
+        .contact-item strong {
+            color: var(--color-primary);
+            min-width: 80px;
+        }
+
+        /* Pricing Table */
+        .pricing-table {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            padding: var(--space-16) var(--space-24);
+            border-bottom: 1px solid var(--color-card-border-inner);
+            gap: var(--space-16);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-row.header {
+            background-color: var(--color-bg-1);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+        }
+
+        .pricing-row:not(.header):hover {
+            background-color: var(--color-bg-2);
+        }
+
+        .pricing-service {
+            color: var(--color-text);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .pricing-price {
+            color: var(--color-primary);
+            font-weight: var(--font-weight-semibold);
+            text-align: right;
+        }
+
+        .pricing-note {
+            background-color: var(--color-bg-3);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-top: var(--space-24);
+            color: var(--color-text);
+        }
+
+        /* Contact Form */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-32);
+        }
+
+        @media (min-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            color: var(--color-text);
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: var(--space-12);
+            font-size: var(--font-size-base);
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: border-color var(--duration-fast) var(--ease-standard);
+            font-family: var(--font-family-base);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            outline: var(--focus-outline);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .success-message {
+            background-color: var(--color-bg-3);
+            border: 1px solid var(--color-success);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-top: var(--space-16);
+            color: var(--color-success);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-32) var(--space-24);
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-24);
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-section h3 {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-12);
+            color: var(--color-primary);
+        }
+
+        .footer-section p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+            font-size: var(--font-size-sm);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-24);
+            margin-top: var(--space-24);
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: var(--font-size-3xl);
+            color: var(--color-text);
+            cursor: pointer;
+            padding: var(--space-8);
+        }
+
+        @media (max-width: 767px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--color-surface);
+                border-bottom: 1px solid var(--color-border);
+                flex-direction: column;
+                padding: var(--space-16);
+                gap: var(--space-8);
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .header-container {
+                position: relative;
+            }
+
+            .hero h1 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .hero p {
+                font-size: var(--font-size-base);
+            }
+
+            .services-highlight {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: var(--space-8);
+            }
+
+            .pricing-price {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+                <span class="logo-main">Autoservis Fousek</span>
+                <span class="logo-sub">Mukařov</span>
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                ☰
+            </button>
+            <nav class="nav" id="mainNav">
+                <button class="nav-link active" onclick="navigateTo('home')" data-page="home">Domů</button>
+                <button class="nav-link" onclick="navigateTo('services')" data-page="services">Služby</button>
+                <button class="nav-link" onclick="navigateTo('about')" data-page="about">O nás</button>
+                <button class="nav-link" onclick="navigateTo('pricing')" data-page="pricing">Ceník</button>
+                <button class="nav-link" onclick="navigateTo('contact')" data-page="contact">Kontakt</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Autoservis &amp; Pneuservis Fousek</h1>
+                    <p>Profesionální péče o váš automobil v Mukařově. Více než 15 let zkušeností v oblasti autoservisu, mechanických oprav a diagnostiky.</p>
+                    <button class="btn btn-primary" onclick="navigateTo('contact')">Kontaktuj nás</button>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Naše hlavní služby</h1>
+                    <p>Poskytujeme kompletní servis pro váš vůz</p>
+                </div>
+
+                <div class="services-highlight">
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-1);">🔧</div>
+                        <h3>Přezutí pneumatik</h3>
+                        <p>Rychlé a profesionální přezutí pneumatik již od 399 Kč. Kvalitní servis s péčí o vaše kola.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-2);">🔍</div>
+                        <h3>Diagnostika</h3>
+                        <p>Moderní diagnostika motorů a elektroniky. Odhalíme každý problém a nabídneme řešení.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" style="background: var(--color-bg-3);">⚙️</div>
+                        <h3>Mechanické opravy</h3>
+                        <p>Kompletní mechanické práce na motorech, převodovkách, výfucích a podvozcích.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Všechny naše služby</h1>
+                    <p>Kompletní péče o váš automobil na jednom místě</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Přezutí pneumatik</h3>
+                        <p>Profesionální přezutí pneumatik s vyvážením kol. Kontrola stavu pneumatik a doporučení pro bezpečnou jízdu.</p>
+                        <div class="service-price">od 399 Kč</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Opravy podvozků</h3>
+                        <p>Brzdy, brzdové destičky a kotouče, čepy, tlumiče, ramena, řídicí tyče a další komponenty podvozku.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Antikorozní nástřiky</h3>
+                        <p>Profesionální antikorozní ošetření podvozku a dutin. Ochrana proti korozi a prodloužení životnosti vozu.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Příprava na STK + Emise</h3>
+                        <p>Kompletní příprava vozidla na technickou kontrolu a měření emisí. Zajistíme vše potřebné pro úspěšné absolvování kontroly.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Automechanické práce</h3>
+                        <p>Opravy motorů, výměna rozvodů, těsnění, výměna provozních kapalin, opravy výfukových systémů a další mechanické práce.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Autoelektrikářské práce</h3>
+                        <p>Diagnostika a opravy elektrických systémů vozidla, autoalarmy, centrální zamykání, světla a další.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Zabezpečení vozidel</h3>
+                        <p>Instalace zabezpečovacích a tažných zařízení. Montáž autoalarmů, imobilizérů a GPS lokátorů.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Autoelektronika</h3>
+                        <p>Montáž a servis autorádií, parkovacích kamer, couvacích asistentů a další elektroniky do vozidel.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Diagnostika motorů</h3>
+                        <p>Profesionální diagnostika motorových jednotek, identifikace poruch, vyčítání chybových kódů a jejich mazání.</p>
+                        <div class="service-price">Cena na objednávku</div>
+                    </div>
+                    <div class="service-item">
+                        <h3>Další služby dle dohody</h3>
+                        <p>Nabízíme i další služby dle vašich potřeb. Neváhejte nás kontaktovat s vaším dotazem.</p>
+                        <div class="service-price">Cena dle dohody</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>O nás</h1>
+                    <p>Poznejte náš autoservis</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section">
+                        <h2>Naše historie</h2>
+                        <p>Autoservis a Pneuservis Fousek působí v oboru již více než 15 let. Za tuto dobu jsme si vybudovali pevnou základnu spokojených zákazníků, kteří oceňují naši profesionalitu, spolehlivost a vstřícnost.</p>
+                        <p>Specializujeme se na komplexní servis osobních automobilů všech značek. Naše zkušenosti pokrývají celou škálu služeb od běžné údržby, přes mechanické opravy až po pokročilou diagnostiku a autoelektriku.</p>
+                        <p>Důraz klademe na kvalitu provedené práce, použití originálních nebo kvalitních náhradních dílů a férový přístup k zákazníkům. Každé vozidlo ošetřujeme s péčí, jakoby to bylo naše vlastní.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Kontaktní informace</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Adresa:</strong>
+                                <span>Školní 45, Mukařov 25162</span>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Telefon:</strong>
+                                <a href="tel:+420603531744" style="color: var(--color-text);">603 531 744</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Email:</strong>
+                                <a href="mailto:fousekjosef@seznam.cz" style="color: var(--color-text);">fousekjosef@seznam.cz</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Proč si vybrat nás?</h2>
+                        <p><strong>Více než 15 let zkušeností</strong> v oboru autoopravárenství a servisu.</p>
+                        <p><strong>Komplexní služby</strong> od běžné údržby až po složité opravy a diagnostiku.</p>
+                        <p><strong>Profesionální přístup</strong> a moderní diagnostické vybavení.</p>
+                        <p><strong>Férové ceny</strong> a transparentní jednání se zákazníky.</p>
+                        <p><strong>Kvalitní díly</strong> - používáme originální nebo kvalitní alternativní náhradní díly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Page -->
+        <div id="pricing" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Ceník služeb</h1>
+                    <p>Orientační ceny našich služeb</p>
+                </div>
+
+                <div class="pricing-table">
+                    <div class="pricing-row header">
+                        <div class="pricing-service">Služba</div>
+                        <div class="pricing-price">Cena</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Přezutí pneumatik (4 kola)</div>
+                        <div class="pricing-price">od 399 Kč</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Vyvážení kol</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Výměna brzdových destiček</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Výměna brzdových kotoučů</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Výměna tlumičů</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Antikorozní nástřik</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Výměna oleje a filtrů</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Diagnostika motoru</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Příprava na STK</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                    <div class="pricing-row">
+                        <div class="pricing-service">Ostatní služby</div>
+                        <div class="pricing-price">dle dohody</div>
+                    </div>
+                </div>
+
+                <div class="pricing-note">
+                    <strong>Poznámka:</strong> Uvedené ceny jsou orientační. Přesná cena závisí na typu vozidla, náročnosti práce a použitých dílech. Pro přesnou cenovou nabídku nás prosím kontaktujte.
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Kontaktujte nás</h1>
+                    <p>Rádi vám pomůžeme s péčí o váš automobil</p>
+                </div>
+
+                <div class="contact-content">
+                    <div>
+                        <div class="about-section">
+                            <h2>Kontaktní formulář</h2>
+                            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                                <div class="form-group">
+                                    <label class="form-label" for="name">Jméno a příjmení *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">Telefon *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="service">Požadovaná služba</label>
+                                    <select class="form-control" id="service">
+                                        <option value="">Vyberte službu...</option>
+                                        <option value="prezuti">Přezutí pneumatik</option>
+                                        <option value="podvozky">Opravy podvozků</option>
+                                        <option value="antikor">Antikorozní nástřiky</option>
+                                        <option value="stk">STK + Emise</option>
+                                        <option value="mechanika">Mechanické opravy</option>
+                                        <option value="elektrika">Autoelektrika</option>
+                                        <option value="diagnostika">Diagnostika</option>
+                                        <option value="jine">Jiné</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="message">Zpráva *</label>
+                                    <textarea class="form-control" id="message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Odeslat zprávu</button>
+                            </form>
+                            <div id="successMessage" class="success-message">
+                                ✓ Děkujeme! Vaše zpráva byla úspěšně odeslána. Brzy se vám ozveme.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="about-section">
+                            <h2>Kontaktní údaje</h2>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <strong>Adresa:</strong>
+                                    <span>Školní 45<br>Mukařov 25162</span>
+                                </div>
+                                <div class="contact-item">
+                                    <strong>Telefon:</strong>
+                                    <a href="tel:+420603531744" style="color: var(--color-primary);">603 531 744</a>
+                                </div>
+                                <div class="contact-item">
+                                    <strong>Email:</strong>
+                                    <a href="mailto:fousekjosef@seznam.cz" style="color: var(--color-primary);">fousekjosef@seznam.cz</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-section" style="margin-top: var(--space-24);">
+                            <h2>Otevírací doba</h2>
+                            <p>Otevírací dobu si prosím dohodněte telefonicky nebo emailem.</p>
+                            <p style="margin-top: var(--space-16);">Pro objednání termínu kontaktujte:</p>
+                            <p><strong style="color: var(--color-primary); font-size: var(--font-size-lg);">603 531 744</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Autoservis Fousek</h3>
+                <p>Profesionální péče o váš automobil</p>
+                <p>Více než 15 let zkušeností</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>Školní 45, Mukařov 25162</p>
+                <p>Tel: 603 531 744</p>
+                <p>Email: fousekjosef@seznam.cz</p>
+            </div>
+            <div class="footer-section">
+                <h3>Rychlé odkazy</h3>
+                <p><a href="#" onclick="navigateTo('services'); return false;" style="color: var(--color-text-secondary);">Naše služby</a></p>
+                <p><a href="#" onclick="navigateTo('pricing'); return false;" style="color: var(--color-text-secondary);">Ceník</a></p>
+                <p><a href="#" onclick="navigateTo('contact'); return false;" style="color: var(--color-text-secondary);">Kontakt</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Autoservis/Pneuservis Fousek. Všechna práva vyhrazena.
+        </div>
+    </footer>
+
+    <script>
+        // State management
+        let currentPage = 'home';
+
+        // Navigation function
+        function navigateTo(pageName) {
+            // Hide current page
+            const currentPageElement = document.getElementById(currentPage);
+            if (currentPageElement) {
+                currentPageElement.classList.remove('active');
+            }
+
+            // Show new page
+            const newPageElement = document.getElementById(pageName);
+            if (newPageElement) {
+                newPageElement.classList.add('active');
+            }
+
+            // Update navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.dataset.page === pageName) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Update current page
+            currentPage = pageName;
+
+            // Close mobile menu if open
+            const nav = document.getElementById('mainNav');
+            nav.classList.remove('open');
+
+            // Scroll to topnow
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('open');
+        }
+
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Get form values
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            // Validate form
+            if (!formData.name || !formData.email || !formData.phone || !formData.message) {
+                alert('Prosím vyplňte všechna povinná pole.');
+                return;
+            }
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', formData);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial active page
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
